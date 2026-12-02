@@ -110,48 +110,48 @@ export default function CoordReportsPage() {
         </Badge>
       </PageHeader>
 
-      {/* KPI Overview Cards */}
+      {/* KPI Overview Cards (Quiet, Sentence Case, Tabular) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Total Reports
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Total reports
           </p>
-          <div className="flex items-center gap-2 mt-1">
-            <FileText className="w-5 h-5 text-brand-600" />
-            <span className="text-xl font-bold text-navy-900">{metrics.totalReports}</span>
+          <div className="flex items-center gap-2 mt-1.5">
+            <FileText className="w-4 h-4 text-brand-600" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{metrics.totalReports}</span>
           </div>
           <p className="text-[11px] text-slate-500 mt-1">Logged by cohort mentors</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Cohort Attendance Rate
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Cohort attendance rate
           </p>
-          <div className="flex items-center gap-2 mt-1">
-            <Award className="w-5 h-5 text-emerald-600" />
-            <span className="text-xl font-bold text-navy-900">{metrics.attendancePct}%</span>
+          <div className="flex items-center gap-2 mt-1.5">
+            <Award className="w-4 h-4 text-slate-600" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{metrics.attendancePct}%</span>
           </div>
           <p className="text-[11px] text-slate-500 mt-1">Overall present sessions</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Attendance Alerts
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Attendance alerts
           </p>
-          <div className="flex items-center gap-2 mt-1">
-            <AlertTriangle className="w-5 h-5 text-amber-500" />
-            <span className="text-xl font-bold text-navy-900">{metrics.irregularCount}</span>
+          <div className="flex items-center gap-2 mt-1.5">
+            <AlertTriangle className="w-4 h-4 text-slate-500" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{metrics.irregularCount}</span>
           </div>
           <p className="text-[11px] text-slate-500 mt-1">Partial or absent records</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Active Mentees
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Active mentees
           </p>
-          <div className="flex items-center gap-2 mt-1">
-            <Users className="w-5 h-5 text-indigo-600" />
-            <span className="text-xl font-bold text-navy-900">{metrics.activeMenteesCount}</span>
+          <div className="flex items-center gap-2 mt-1.5">
+            <Users className="w-4 h-4 text-brand-600" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{metrics.activeMenteesCount}</span>
           </div>
           <p className="text-[11px] text-slate-500 mt-1">Enrolled in this cohort</p>
         </div>

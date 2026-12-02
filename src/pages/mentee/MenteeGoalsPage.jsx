@@ -360,27 +360,27 @@ export default function MenteeGoalsPage() {
     }
   };
 
-  // Category Badge helper
+  // Category Badge helper (Quiet, Nested Tags)
   const renderCategoryBadge = (category) => {
     switch (category) {
       case 'Academic':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-            <GraduationCap className="w-3 h-3" />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700">
+            <GraduationCap className="w-3 h-3 text-slate-500" />
             Academic
           </span>
         );
       case 'Professional':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
-            <Briefcase className="w-3 h-3" />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700">
+            <Briefcase className="w-3 h-3 text-slate-500" />
             Professional
           </span>
         );
       case 'Personal':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-            <Sparkles className="w-3 h-3" />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700">
+            <Sparkles className="w-3 h-3 text-slate-500" />
             Personal
           </span>
         );
@@ -481,53 +481,53 @@ export default function MenteeGoalsPage() {
         </div>
       )}
 
-      {/* ── Goal Statistics Cards ─────────────────────────────────────────── */}
+      {/* ── Goal Statistics Cards (Quiet, Sentence Case, Tabular) ──────── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Goals */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs flex items-center justify-between">
+        <div className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Goals</p>
-            <p className="text-2xl font-black text-navy-900 mt-1">{stats.total}</p>
+            <p className="text-xs font-medium text-slate-500">Total goals</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{stats.total}</p>
             <p className="text-[11px] text-slate-500 mt-0.5">{selectedTrimester} records</p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center">
-            <Target className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+            <Target className="w-4 h-4" />
           </div>
         </div>
 
         {/* Pending Approval */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs flex items-center justify-between">
+        <div className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-amber-600 uppercase tracking-wider">Pending Approval</p>
-            <p className="text-2xl font-black text-amber-700 mt-1">{stats.pending}</p>
+            <p className="text-xs font-medium text-slate-500">Pending approval</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{stats.pending}</p>
             <p className="text-[11px] text-slate-500 mt-0.5">Awaiting mentor review</p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <Clock className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+            <Clock className="w-4 h-4" />
           </div>
         </div>
 
         {/* Active Goals */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs flex items-center justify-between">
+        <div className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Active Goals</p>
-            <p className="text-2xl font-black text-emerald-700 mt-1">{stats.active}</p>
+            <p className="text-xs font-medium text-slate-500">Active goals</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{stats.active}</p>
             <p className="text-[11px] text-slate-500 mt-0.5">Approved & in progress</p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <TrendingUp className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+            <TrendingUp className="w-4 h-4" />
           </div>
         </div>
 
         {/* Achieved Goals */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs flex items-center justify-between">
+        <div className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold text-purple-600 uppercase tracking-wider">Achieved Goals</p>
-            <p className="text-2xl font-black text-purple-700 mt-1">{stats.achieved}</p>
-            <p className="text-[11px] text-slate-500 mt-0.5">Evaluated & completed</p>
+            <p className="text-xs font-medium text-slate-500">Achieved goals</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{stats.achieved}</p>
+            <p className="text-[11px] text-slate-500 mt-0.5">Finalized & evaluated</p>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-            <Award className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+            <Award className="w-4 h-4" />
           </div>
         </div>
       </div>

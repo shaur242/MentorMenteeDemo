@@ -234,38 +234,38 @@ export default function MenteeProfilePage() {
 
         {/* Quick Highlights Metric Ribbon */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-100 text-xs">
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span className="text-slate-400 block text-[11px] font-semibold uppercase tracking-wider">
-              Completed Sessions
+          <div className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
+            <span className="text-slate-500 block text-xs font-medium">
+              Completed sessions
             </span>
-            <span className="text-lg font-bold text-navy-900 mt-0.5 block">
+            <span className="text-xl font-semibold text-slate-900 mt-1 block tabular-nums">
               {completedSessionsCount}
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span className="text-slate-400 block text-[11px] font-semibold uppercase tracking-wider">
-              Reviews Submitted
+          <div className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
+            <span className="text-slate-500 block text-xs font-medium">
+              Reviews submitted
             </span>
-            <span className="text-lg font-bold text-navy-900 mt-0.5 block">
+            <span className="text-xl font-semibold text-slate-900 mt-1 block tabular-nums">
               {submittedReviewsCount}
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span className="text-slate-400 block text-[11px] font-semibold uppercase tracking-wider">
-              Faculty Mentor
+          <div className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
+            <span className="text-slate-500 block text-xs font-medium">
+              Faculty mentor
             </span>
-            <span className="text-xs font-bold text-navy-900 mt-1 block truncate">
+            <span className="text-xs font-semibold text-slate-900 mt-1.5 block truncate">
               {assignedMentor ? assignedMentor.name : 'Unassigned'}
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span className="text-slate-400 block text-[11px] font-semibold uppercase tracking-wider">
-              Cohort Coordinator
+          <div className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
+            <span className="text-slate-500 block text-xs font-medium">
+              Cohort coordinator
             </span>
-            <span className="text-xs font-bold text-navy-900 mt-1 block truncate">
+            <span className="text-xs font-semibold text-slate-900 mt-1.5 block truncate">
               {coordinator ? coordinator.name : mentee.coordinatorName || 'Assigned Coordinator'}
             </span>
           </div>
@@ -400,11 +400,11 @@ export default function MenteeProfilePage() {
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
           {/* Assigned Mentor Card */}
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <div className="p-4 rounded-xl border border-slate-200/90 bg-slate-50/60 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-medium text-slate-600 flex items-center gap-1.5">
                 <UserCheck className="w-3.5 h-3.5 text-brand-600" />
-                Assigned Faculty Mentor
+                Assigned faculty mentor
               </span>
               {assignedMentor ? (
                 <Badge variant="success" size="xs">
@@ -459,11 +459,11 @@ export default function MenteeProfilePage() {
           </div>
 
           {/* Assigned Coordinator Card */}
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <div className="p-4 rounded-xl border border-slate-200/90 bg-slate-50/60 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Shield className="w-3.5 h-3.5 text-blue-600" />
-                Cohort Coordinator
+              <span className="text-xs font-medium text-slate-600 flex items-center gap-1.5">
+                <Shield className="w-3.5 h-3.5 text-brand-600" />
+                Cohort coordinator
               </span>
               <Badge variant="blue" size="xs">
                 Oversight

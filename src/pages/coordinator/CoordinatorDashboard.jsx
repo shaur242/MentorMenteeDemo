@@ -80,8 +80,8 @@ export default function CoordinatorDashboard() {
     <div className="space-y-6">
       {/* Header */}
       <PageHeader
-        title={`${greeting()}, ${currentUser?.name || 'Coordinator'}`}
-        subtitle={`${currentUser?.cohort || 'Assigned Cohort'} · Dedicated Mentorship Management`}
+        title="Coordinator Overview"
+        subtitle={`${currentUser?.cohort || 'Assigned Cohort'} · Academic Advisory & Cohort Oversight`}
         breadcrumbs={['Coordinator', 'Overview']}
       >
         <div className="flex items-center gap-2">
@@ -99,52 +99,52 @@ export default function CoordinatorDashboard() {
         </div>
       </PageHeader>
 
-      {/* 7 Group Statistics Grid */}
+      {/* 7 Group Statistics Grid (Quiet, Tabular, Aligned) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
-          label="My Mentors"
+          label="Cohort Mentors"
           value={stats.mentorsCount}
           change="Assigned to your cohort"
           trend="neutral"
           icon={UserCheck}
-          iconColor="text-blue-600"
-          iconBg="bg-blue-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
-          label="My Mentees"
+          label="Assigned Mentees"
           value={stats.menteesCount}
           change="Under cohort guidance"
           trend="up"
           icon={Users}
-          iconColor="text-purple-600"
-          iconBg="bg-purple-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
           label="Active Connections"
           value={stats.activeConnections}
-          change={`${stats.pendingRequests} Pending in Group`}
+          change={`${stats.pendingRequests} pending in group`}
           trend={stats.pendingRequests > 0 ? 'up' : 'neutral'}
           icon={Link2}
-          iconColor="text-emerald-600"
-          iconBg="bg-emerald-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
           label="Upcoming Sessions"
           value={stats.upcomingSessions}
-          change="Confirmed / Pending"
+          change="Confirmed / pending"
           trend="up"
           icon={Calendar}
-          iconColor="text-indigo-600"
-          iconBg="bg-indigo-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
           label="Completed Sessions"
           value={stats.completedSessions}
-          change={`${completionRate}% Completion Rate`}
+          change={`${completionRate}% completion rate`}
           trend="up"
           icon={CheckCircle2}
-          iconColor="text-emerald-600"
-          iconBg="bg-emerald-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
           label="Pending Requests"
@@ -152,8 +152,8 @@ export default function CoordinatorDashboard() {
           change="Awaiting mentor response"
           trend={stats.pendingRequests > 0 ? 'down' : 'neutral'}
           icon={Clock}
-          iconColor="text-amber-600"
-          iconBg="bg-amber-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
           label="Average Mentor Rating"
@@ -161,8 +161,8 @@ export default function CoordinatorDashboard() {
           change="Cohort mentor score"
           trend="up"
           icon={Star}
-          iconColor="text-amber-500"
-          iconBg="bg-amber-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
       </div>
 

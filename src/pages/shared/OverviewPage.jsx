@@ -37,6 +37,8 @@ const typeConfig = {
 
 import HODDashboard from '../hod/HODDashboard';
 import CoordinatorDashboard from '../coordinator/CoordinatorDashboard';
+import MenteeDashboard from '../mentee/MenteeDashboard';
+import MentorDashboard from '../mentor/MentorDashboard';
 
 export default function OverviewPage() {
   const { currentRole, currentUser } = useApp();
@@ -47,6 +49,14 @@ export default function OverviewPage() {
 
   if (currentRole === 'Coordinator') {
     return <CoordinatorDashboard />;
+  }
+
+  if (currentRole === 'Mentee') {
+    return <MenteeDashboard />;
+  }
+
+  if (currentRole === 'Mentor') {
+    return <MentorDashboard />;
   }
 
   const stats = mockStats[currentRole] || [];

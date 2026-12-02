@@ -188,54 +188,54 @@ export default function MentorDetailsPage() {
       </div>
 
       {/* Profile Header Hero Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        {/* Banner Top strip */}
-        <div className="h-24 bg-gradient-to-r from-navy-950 via-navy-800 to-brand-800 relative">
-          <div className="absolute right-6 top-4 hidden sm:flex items-center gap-2 text-white/90 text-xs">
-            <span className="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-xs border border-white/20 font-medium">
-              Profile Completion: {mentor.profileCompletion}%
+      <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+        {/* Header Top strip */}
+        <div className="h-20 bg-slate-100 border-b border-slate-200/80 relative">
+          <div className="absolute right-6 top-4 hidden sm:flex items-center gap-2 text-slate-600 text-xs">
+            <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200 font-medium tabular-nums">
+              Profile completion: {mentor.profileCompletion}%
             </span>
           </div>
         </div>
 
         <div className="px-6 pb-6 pt-0">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 -mt-12 mb-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-end gap-4">
+          <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 -mt-10 mb-6">
+            <div className="flex flex-col sm:flex-row items-start gap-4">
               <Avatar
                 user={mentor}
                 size="xl"
-                className="w-24 h-24 text-2xl ring-4 ring-white shadow-md flex-shrink-0"
+                className="w-20 h-20 text-xl ring-4 ring-white shadow-xs flex-shrink-0"
               />
-              <div className="min-w-0">
+              <div className="min-w-0 sm:pt-12">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <h1 className="text-2xl font-bold text-navy-900 leading-tight">
+                  <h1 className="text-xl font-semibold text-slate-900 leading-tight">
                     {mentor.name}
                   </h1>
-                  <Badge role="Mentor" size="md">
-                    Verified Mentor
+                  <Badge role="Mentor" size="xs">
+                    Faculty mentor
                   </Badge>
                   {/* Connection Status Pill for Mentee */}
                   {currentRole === 'Mentee' && (
                     <>
                       {isOfficiallyAssignedMentor ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                          My Official Mentor
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-slate-600" />
+                          Official mentor
                         </span>
                       ) : allocationRequestForThisMentor ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
-                          <Clock className="w-3.5 h-3.5 text-amber-600" />
-                          Allocation Requested
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">
+                          <Clock className="w-3.5 h-3.5 text-slate-500" />
+                          Allocation requested
                         </span>
                       ) : isConnected ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-slate-600" />
                           Connected
                         </span>
                       ) : connection?.status === 'pending' ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
-                          <Clock className="w-3.5 h-3.5 text-amber-600" />
-                          Connection Pending
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">
+                          <Clock className="w-3.5 h-3.5 text-slate-500" />
+                          Connection pending
                         </span>
                       ) : null}
                     </>
@@ -605,7 +605,7 @@ export default function MentorDetailsPage() {
             <h4 className="text-base font-bold text-navy-900">Allocation Request Submitted!</h4>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
               Your request to have <strong>{mentor.name}</strong> as your official mentor has been
-              forwarded to your cohort coordinator for review and approval.
+              forwarded to <strong>{mentor.coordinatorName || 'the cohort coordinator'}</strong> for review and approval.
             </p>
           </div>
         ) : (
@@ -627,7 +627,7 @@ export default function MentorDetailsPage() {
               </p>
               <p className="text-[11px] text-slate-500 mt-1">
                 Coordinator responsible for approval:{' '}
-                <strong>{currentUser?.coordinatorName || 'Cohort Coordinator'}</strong>
+                <strong>{mentor.coordinatorName || currentUser?.coordinatorName || 'Cohort Coordinator'}</strong>
               </p>
             </div>
 

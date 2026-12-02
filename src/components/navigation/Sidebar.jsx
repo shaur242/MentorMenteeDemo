@@ -77,9 +77,9 @@ export default function Sidebar() {
           </div>
           {(sidebarOpen || mobile) && (
             <div className="min-w-0">
-              <h1 className="font-bold text-sm text-white leading-tight">MentorHub</h1>
-              <p className="text-[10px] text-navy-400 font-medium tracking-wider uppercase leading-tight">
-                Learning Platform
+              <h1 className="font-semibold text-sm text-white leading-tight tracking-wide">MENTOR ONE</h1>
+              <p className="text-[11px] text-navy-300 font-normal leading-tight">
+                University Mentoring
               </p>
             </div>
           )}
@@ -89,21 +89,11 @@ export default function Sidebar() {
           <button
             onClick={() => setMobileSidebarOpen(false)}
             className="p-1.5 text-navy-400 hover:text-white hover:bg-navy-800 rounded-lg transition-colors"
+            aria-label="Close menu"
           >
             <X className="w-4 h-4" />
           </button>
         )}
-        {/* Desktop collapse toggle */}
-        {!mobile &&
-          (sidebarOpen ? (
-            <button
-              onClick={() => setSidebarOpen(false)}
-              className="p-1.5 text-navy-400 hover:text-white hover:bg-navy-800 rounded-lg transition-colors"
-              title="Collapse sidebar"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-          ) : null)}
       </div>
 
       {/* Role badge and User info */}
@@ -167,18 +157,22 @@ export default function Sidebar() {
   return (
     <>
       {/* Desktop sidebar */}
-      <div className="hidden lg:flex flex-shrink-0 h-screen sticky top-0 overflow-hidden">
+      <div className="hidden lg:flex flex-shrink-0 h-screen sticky top-0 relative z-40">
         <SidebarContent />
-        {/* Expand button when collapsed */}
-        {!sidebarOpen && (
-          <button
-            onClick={() => setSidebarOpen(true)}
-            className="absolute left-[52px] top-5 z-10 w-6 h-6 bg-navy-700 hover:bg-brand-600 rounded-full border border-navy-600 flex items-center justify-center transition-colors shadow"
-            title="Expand sidebar"
-          >
-            <ChevronRight className="w-3 h-3 text-white" />
-          </button>
-        )}
+        {/* Edge-anchored collapse / expand toggle */}
+        <button
+          type="button"
+          onClick={() => setSidebarOpen((prev) => !prev)}
+          className="absolute -right-[15px] top-[13px] z-40 w-[30px] h-[38px] rounded-lg bg-white border border-slate-200 shadow-sm flex items-center justify-center text-navy-800 hover:bg-brand-50 hover:border-brand-200 hover:text-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30 transition-all duration-200 cursor-pointer"
+          aria-label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+          title={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+        >
+          {sidebarOpen ? (
+            <ChevronLeft className="w-[18px] h-[18px]" strokeWidth={1.75} />
+          ) : (
+            <ChevronRight className="w-[18px] h-[18px]" strokeWidth={1.75} />
+          )}
+        </button>
       </div>
 
       {/* Mobile sidebar drawer */}

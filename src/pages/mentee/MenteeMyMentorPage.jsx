@@ -112,23 +112,22 @@ export default function MenteeMyMentorPage() {
       </PageHeader>
 
       {/* Mentor Profile Hero Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
 
-        {/* ── 1. Decorative gradient banner (pure background, no content) ── */}
-        <div className="h-32 bg-gradient-to-r from-navy-950 via-navy-800 to-brand-800" />
+        {/* ── 1. Quiet academic header band ── */}
+        <div className="h-28 bg-slate-900 border-b border-slate-800" />
 
         {/* ── 2. White content section ───────────────────────────────────── */}
         <div className="px-6 pb-6">
 
-          {/* ── 2a. Avatar row — only the avatar is pulled up into the banner */}
-          {/*   -mt-10 = 40 px, avatar is 80 px tall → bottom 40 px in white area */}
+          {/* ── 2a. Avatar row ───────────────────────────────────────────── */}
           <div className="-mt-10 mb-4 flex items-end justify-between">
             <Avatar
               user={mentor}
               size="xl"
-              className="w-20 h-20 text-xl ring-4 ring-white shadow-md flex-shrink-0"
+              className="w-20 h-20 text-xl ring-4 ring-white shadow-xs flex-shrink-0"
             />
-            {/* Buttons anchored to the right of the avatar row, bottom-aligned */}
+            {/* Buttons anchored to the right of the avatar row */}
             <div className="flex gap-2 pb-1">
               <Button
                 variant="secondary"
@@ -149,9 +148,9 @@ export default function MenteeMyMentorPage() {
             </div>
           </div>
 
-          {/* ── 2b. Mentor name & details — entirely in white section ────── */}
+          {/* ── 2b. Mentor name & details ─────────────────────────────────── */}
           <div className="mb-6">
-            <h2 className="text-xl font-bold text-navy-900">{mentor.name}</h2>
+            <h2 className="text-xl font-bold text-slate-900">{mentor.name}</h2>
             <p className="text-sm font-medium text-brand-700 mt-0.5">{mentor.title}</p>
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 mt-1.5">
               <span className="flex items-center gap-1">
@@ -160,48 +159,48 @@ export default function MenteeMyMentorPage() {
               </span>
               <span className="flex items-center gap-1">
                 <Briefcase className="w-3.5 h-3.5 text-slate-400" />
-                {mentor.yearsOfExperience} years experience
+                <span className="tabular-nums">{mentor.yearsOfExperience}</span> years experience
               </span>
             </div>
           </div>
 
-          {/* ── 2c. Quick Stats ──────────────────────────────────────────── */}
+          {/* ── 2c. Quick Stats (Quiet, Sentence Case, Tabular) ──────────── */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+            <div className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
+              <p className="text-xs font-medium text-slate-500">
                 Rating
               </p>
               <div className="flex items-center gap-1.5 mt-1">
                 <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                <span className="text-base font-bold text-navy-900">{mentor.rating}</span>
-                <span className="text-xs text-slate-500">({mentorReviews.length})</span>
+                <span className="text-base font-semibold text-slate-900 tabular-nums">{mentor.rating}</span>
+                <span className="text-xs text-slate-500 tabular-nums">({mentorReviews.length})</span>
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+            <div className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
+              <p className="text-xs font-medium text-slate-500">
                 Completed
               </p>
               <div className="flex items-center gap-1.5 mt-1">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span className="text-base font-bold text-navy-900">{completedCount} Sessions</span>
+                <span className="text-base font-semibold text-slate-900 tabular-nums">{completedCount} sessions</span>
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+            <div className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
+              <p className="text-xs font-medium text-slate-500">
                 Upcoming
               </p>
               <div className="flex items-center gap-1.5 mt-1">
                 <Calendar className="w-4 h-4 text-brand-600" />
-                <span className="text-base font-bold text-navy-900">{upcomingCount} Scheduled</span>
+                <span className="text-base font-semibold text-slate-900 tabular-nums">{upcomingCount} scheduled</span>
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                Session Duration
+            <div className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
+              <p className="text-xs font-medium text-slate-500">
+                Session duration
               </p>
               <div className="flex items-center gap-1.5 mt-1">
-                <Clock className="w-4 h-4 text-brand-600" />
-                <span className="text-base font-bold text-navy-900">{mentor.sessionDuration}</span>
+                <Clock className="w-4 h-4 text-slate-500" />
+                <span className="text-base font-semibold text-slate-900 tabular-nums">{mentor.sessionDuration}</span>
               </div>
             </div>
           </div>
@@ -253,14 +252,14 @@ export default function MenteeMyMentorPage() {
         <Card title="Expertise & Availability">
           <div className="space-y-4">
             <div>
-              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
-                Areas of Expertise
+              <p className="text-xs font-medium text-slate-500 mb-2">
+                Areas of expertise
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {mentor.areasOfExpertise?.map((exp, idx) => (
                   <span
                     key={idx}
-                    className="px-2 py-0.5 rounded-md text-xs font-medium bg-navy-50 text-navy-800 border border-navy-200"
+                    className="px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700"
                   >
                     {exp}
                   </span>
@@ -268,14 +267,14 @@ export default function MenteeMyMentorPage() {
               </div>
             </div>
             <div className="pt-3 border-t border-slate-100">
-              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
-                Available Days
+              <p className="text-xs font-medium text-slate-500 mb-2">
+                Available days
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {mentor.availability?.days?.map((day, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold text-xs"
+                    className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-medium text-xs"
                   >
                     {day}
                   </span>

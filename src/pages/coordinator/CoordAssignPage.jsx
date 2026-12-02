@@ -133,8 +133,8 @@ export default function CoordAssignPage() {
             <form onSubmit={handleAssign} className="space-y-5">
               {/* Mentee Select */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                  1. Select Mentee
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  1. Select mentee
                 </label>
                 <select
                   value={selectedMenteeId}
@@ -162,17 +162,17 @@ export default function CoordAssignPage() {
                   <div className="flex items-center gap-3">
                     <Avatar user={selectedMentee} size="sm" />
                     <div>
-                      <p className="font-bold text-navy-900">{selectedMentee.name}</p>
+                      <p className="font-semibold text-slate-900">{selectedMentee.name}</p>
                       <p className="text-slate-500">{selectedMentee.department}</p>
                     </div>
                   </div>
                   <div>
                     {currentAllocation ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-medium">
                         <RefreshCw className="w-3 h-3 text-amber-600" /> Reassignment Mode
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" /> New Allocation
                       </span>
                     )}
@@ -182,8 +182,8 @@ export default function CoordAssignPage() {
 
               {/* Mentor Select */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                  2. Select Faculty Mentor
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  2. Select faculty mentor
                 </label>
                 <select
                   value={selectedMentorId}
@@ -201,8 +201,8 @@ export default function CoordAssignPage() {
 
               {/* Allocation / Decision Note */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                  3. Coordinator Assignment Note (Optional)
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  3. Coordinator assignment note (optional)
                 </label>
                 <textarea
                   rows={3}

@@ -108,13 +108,13 @@ export default function HODDashboard() {
     <div className="space-y-6">
       {/* Page Header */}
       <PageHeader
-        title={`${greeting()}, ${currentUser?.name || 'Dr. Sarah Mitchell'}`}
-        subtitle={`Department of Computer Science & Engineering · University Mentorship Governance`}
+        title="HOD Executive Overview"
+        subtitle="Department of Computer Science & Engineering · Academic Governance & Mentorship Oversight"
         breadcrumbs={['HOD', 'Overview']}
       >
         <div className="flex items-center gap-2">
           <Badge variant="primary" size="lg" dot>
-            Single Department HOD
+            Department Governance
           </Badge>
           <Button
             variant="secondary"
@@ -127,25 +127,25 @@ export default function HODDashboard() {
         </div>
       </PageHeader>
 
-      {/* 8 Metric Statistics Grid */}
+      {/* 8 Metric Statistics Grid (Quiet, Tabular, Aligned) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
-          label="Total Coordinators"
+          label="Active Coordinators"
           value={`${stats.activeCoordinators} / ${stats.totalCoordinators}`}
-          change={`${stats.activeCoordinators} Active Groups`}
+          change={`${stats.activeCoordinators} active groups`}
           trend="up"
           icon={UserCog}
-          iconColor="text-blue-600"
-          iconBg="bg-blue-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
-          label="Total Faculty Mentors"
+          label="Faculty Mentors"
           value={stats.totalMentors}
           change="Distributed across cohorts"
           trend="neutral"
           icon={UserCheck}
-          iconColor="text-emerald-600"
-          iconBg="bg-emerald-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
           label="Enrolled Mentees"
@@ -153,35 +153,35 @@ export default function HODDashboard() {
           change="Undergraduate & PG"
           trend="up"
           icon={Users}
-          iconColor="text-purple-600"
-          iconBg="bg-purple-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
           label="Active Connections"
           value={stats.totalConnections}
-          change={`${stats.pendingRequests} Pending Approvals`}
+          change={`${stats.pendingRequests} pending approvals`}
           trend={stats.pendingRequests > 0 ? 'up' : 'neutral'}
           icon={Link2}
-          iconColor="text-cyan-600"
-          iconBg="bg-cyan-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
           label="Total Sessions"
           value={stats.totalSessions}
-          change={`${stats.upcomingSessions} Upcoming / Pending`}
+          change={`${stats.upcomingSessions} upcoming / pending`}
           trend="up"
           icon={Calendar}
-          iconColor="text-indigo-600"
-          iconBg="bg-indigo-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
           label="Completed Sessions"
           value={stats.completedSessions}
-          change={`${completionRate}% Completion Rate`}
+          change={`${completionRate}% completion rate`}
           trend="up"
           icon={CheckCircle2}
-          iconColor="text-emerald-600"
-          iconBg="bg-emerald-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
           label="Pending Requests"
@@ -189,17 +189,17 @@ export default function HODDashboard() {
           change="Awaiting mentor response"
           trend={stats.pendingRequests > 0 ? 'down' : 'neutral'}
           icon={Clock}
-          iconColor="text-amber-600"
-          iconBg="bg-amber-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
         <StatCard
-          label="Avg Mentor Rating"
+          label="Average Mentor Rating"
           value={`${stats.avgRating} / 5.0`}
           change="Department average"
           trend="up"
           icon={Star}
-          iconColor="text-amber-500"
-          iconBg="bg-amber-50"
+          iconColor="text-slate-600"
+          iconBg="bg-slate-100"
         />
       </div>
 

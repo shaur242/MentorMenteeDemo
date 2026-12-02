@@ -35,30 +35,30 @@ export default function HomePage() {
   return (
     <div className="space-y-8">
       {/* Hero Welcome Banner */}
-      <div className="bg-gradient-to-r from-navy-900 via-navy-800 to-brand-900 rounded-2xl p-8 text-white shadow-md relative overflow-hidden">
-        <div className="relative z-10 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 border border-brand-400/30 text-xs font-medium mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-brand-300" />
-            Project Setup Verified & Active
+      <div className="bg-slate-900 rounded-xl p-8 text-white border border-slate-800 relative overflow-hidden">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium mb-4">
+            <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
+            Institutional environment active
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-white mb-2">
+          <h1 className="text-2xl font-semibold tracking-tight text-white mb-2">
             Mentor–Mentee Learning Platform
           </h1>
-          <p className="text-navy-200 text-sm leading-relaxed mb-6">
-            A modern, frontend-first SaaS platform designed for university academic departments.
-            Built with React, Vite, Tailwind CSS, and React Router to power streamlined mentorship,
-            session scheduling, and departmental monitoring.
+          <p className="text-slate-300 text-xs leading-relaxed mb-6">
+            Departmental mentorship management platform for faculty advisors, cohort coordinators,
+            department leadership, and undergraduate mentees. Supports goal tracking, scheduled session reviews,
+            and trimester evaluations.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
             <Link to="/dashboard">
-              <Button variant="primary" icon={ArrowRight}>
-                Explore Route Architecture
+              <Button variant="primary" size="sm" iconRight={ArrowRight}>
+                Open dashboard
               </Button>
             </Link>
-            <div className="text-xs text-navy-300 flex items-center gap-2 px-3 py-2 bg-navy-950/40 rounded-lg border border-navy-700/50">
-              <Code2 className="w-4 h-4 text-brand-300" />
-              <span>Ready for Phase 2 Workflows</span>
+            <div className="text-xs text-slate-400 flex items-center gap-2 px-3 py-1.5 bg-slate-800/80 rounded-lg border border-slate-700">
+              <Code2 className="w-3.5 h-3.5 text-slate-400" />
+              <span>4 institutional roles active</span>
             </div>
           </div>
         </div>

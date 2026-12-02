@@ -453,74 +453,74 @@ export default function MentorGoalsPage() {
         </div>
       )}
 
-      {/* ── Dashboard Statistics Cards (5 Cards) ──────────────────────────── */}
+      {/* ── Dashboard Statistics Cards (Quiet, Sentence Case, Tabular) ──── */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
         {/* Total Goals */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs flex items-center justify-between">
+        <div className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Goals</p>
-            <p className="text-2xl font-black text-navy-900 mt-1">{stats.total}</p>
-            <p className="text-[10px] text-slate-500 mt-0.5">{selectedTrimester} records</p>
+            <p className="text-xs font-medium text-slate-500">Total goals</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{stats.total}</p>
+            <p className="text-[11px] text-slate-500 mt-0.5">{selectedTrimester} records</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center">
-            <Target className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+            <Target className="w-4 h-4" />
           </div>
         </div>
 
         {/* Pending Approval */}
         <div
           onClick={() => setActiveTab('approvals')}
-          className="bg-white rounded-2xl border border-amber-200 p-4 shadow-2xs flex items-center justify-between cursor-pointer hover:border-amber-300 hover:shadow-xs transition-all"
+          className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs flex items-center justify-between cursor-pointer hover:border-slate-300 transition-all"
         >
           <div>
-            <p className="text-[10px] font-bold text-amber-700 uppercase tracking-wider">Pending Approval</p>
-            <p className="text-2xl font-black text-amber-800 mt-1">{stats.pending}</p>
-            <p className="text-[10px] text-amber-600 font-semibold mt-0.5">Action Required</p>
+            <p className="text-xs font-medium text-slate-500">Pending approval</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{stats.pending}</p>
+            <p className="text-[11px] text-amber-700 font-medium mt-0.5">Action required</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <Clock className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+            <Clock className="w-4 h-4" />
           </div>
         </div>
 
         {/* Active Goals */}
         <div
           onClick={() => setActiveTab('active')}
-          className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs flex items-center justify-between cursor-pointer hover:border-slate-300 transition-all"
+          className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs flex items-center justify-between cursor-pointer hover:border-slate-300 transition-all"
         >
           <div>
-            <p className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">Active Goals</p>
-            <p className="text-2xl font-black text-emerald-800 mt-1">{stats.active}</p>
-            <p className="text-[10px] text-slate-500 mt-0.5">In Progress</p>
+            <p className="text-xs font-medium text-slate-500">Active goals</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{stats.active}</p>
+            <p className="text-[11px] text-slate-500 mt-0.5">In progress</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <TrendingUp className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+            <TrendingUp className="w-4 h-4" />
           </div>
         </div>
 
         {/* Achieved Goals */}
         <div
           onClick={() => setActiveTab('history')}
-          className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs flex items-center justify-between cursor-pointer hover:border-slate-300 transition-all"
+          className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs flex items-center justify-between cursor-pointer hover:border-slate-300 transition-all"
         >
           <div>
-            <p className="text-[10px] font-bold text-purple-700 uppercase tracking-wider">Achieved Goals</p>
-            <p className="text-2xl font-black text-purple-800 mt-1">{stats.achieved}</p>
-            <p className="text-[10px] text-slate-500 mt-0.5">Evaluated</p>
+            <p className="text-xs font-medium text-slate-500">Achieved goals</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{stats.achieved}</p>
+            <p className="text-[11px] text-slate-500 mt-0.5">Evaluated</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-            <Award className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+            <Award className="w-4 h-4" />
           </div>
         </div>
 
         {/* Goals Requiring Attention */}
-        <div className="bg-white rounded-2xl border border-rose-200/90 p-4 shadow-2xs flex items-center justify-between">
+        <div className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-bold text-rose-700 uppercase tracking-wider">Requiring Attention</p>
-            <p className="text-2xl font-black text-rose-800 mt-1">{stats.requiringAttention}</p>
-            <p className="text-[10px] text-rose-600 mt-0.5">Pending or Slow</p>
+            <p className="text-xs font-medium text-slate-500">Needs attention</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{stats.requiringAttention}</p>
+            <p className="text-[11px] text-slate-500 mt-0.5">Pending or delayed</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-            <AlertCircle className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+            <AlertCircle className="w-4 h-4" />
           </div>
         </div>
       </div>

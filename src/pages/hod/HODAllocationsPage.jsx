@@ -76,53 +76,53 @@ export default function HODAllocationsPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Total Active Allocations
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Total active allocations
           </p>
           <div className="flex items-center gap-2 mt-1">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-            <span className="text-xl font-bold text-navy-900">{stats.active}</span>
+            <CheckCircle2 className="w-4 h-4 text-slate-400" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{stats.active}</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">Department pairs active</p>
+          <p className="text-xs text-slate-500 mt-1">Department pairs active</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Pending Approval
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Pending approval
           </p>
           <div className="flex items-center gap-2 mt-1">
-            <Clock className="w-5 h-5 text-amber-500" />
-            <span className="text-xl font-bold text-navy-900">{stats.pending}</span>
+            <Clock className="w-4 h-4 text-slate-400" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{stats.pending}</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">Under coordinator review</p>
+          <p className="text-xs text-slate-500 mt-1">Under coordinator review</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Self-Selected
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Self-selected
           </p>
           <div className="flex items-center gap-2 mt-1">
-            <TrendingUp className="w-5 h-5 text-brand-600" />
-            <span className="text-xl font-bold text-navy-900">{stats.selfSelected}</span>
+            <TrendingUp className="w-4 h-4 text-slate-400" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{stats.selfSelected}</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">Mentee chosen</p>
+          <p className="text-xs text-slate-500 mt-1">Mentee chosen</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Coordinator Assigned
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Coordinator assigned
           </p>
           <div className="flex items-center gap-2 mt-1">
-            <UserCheck className="w-5 h-5 text-indigo-600" />
-            <span className="text-xl font-bold text-navy-900">{stats.coordAssigned}</span>
+            <UserCheck className="w-4 h-4 text-slate-400" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{stats.coordAssigned}</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">Directly allocated</p>
+          <p className="text-xs text-slate-500 mt-1">Directly allocated</p>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xs">
+      <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xs">
         <div className="relative w-full md:w-72">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
@@ -130,7 +130,7 @@ export default function HODAllocationsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search mentee or mentor..."
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-500"
           />
         </div>
 
@@ -139,9 +139,9 @@ export default function HODAllocationsPage() {
           <select
             value={selectedCoord}
             onChange={(e) => setSelectedCoord(e.target.value)}
-            className="text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand-500"
           >
-            <option value="all">All Coordinators</option>
+            <option value="all">All coordinators</option>
             {coordinators.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
@@ -153,20 +153,20 @@ export default function HODAllocationsPage() {
           <select
             value={selectedMethod}
             onChange={(e) => setSelectedMethod(e.target.value)}
-            className="text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand-500"
           >
-            <option value="all">All Methods</option>
-            <option value="self_selected">Self Selected</option>
-            <option value="coordinator_assigned">Coordinator Assigned</option>
+            <option value="all">All methods</option>
+            <option value="self_selected">Self selected</option>
+            <option value="coordinator_assigned">Coordinator assigned</option>
           </select>
 
           {/* Status Filter */}
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand-500"
           >
-            <option value="all">All Statuses</option>
+            <option value="all">All statuses</option>
             <option value="approved">Approved</option>
             <option value="pending">Pending</option>
             <option value="rejected">Rejected</option>
@@ -176,14 +176,14 @@ export default function HODAllocationsPage() {
       </div>
 
       {/* Allocations Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+            <thead className="bg-slate-50 text-slate-500 font-medium border-b border-slate-200">
               <tr>
                 <th className="py-3.5 px-4">Mentee</th>
-                <th className="py-3.5 px-4">Faculty Mentor</th>
-                <th className="py-3.5 px-4">Cohort Coordinator</th>
+                <th className="py-3.5 px-4">Faculty mentor</th>
+                <th className="py-3.5 px-4">Cohort coordinator</th>
                 <th className="py-3.5 px-4">Method</th>
                 <th className="py-3.5 px-4">Status</th>
                 <th className="py-3.5 px-4">Date</th>
@@ -197,7 +197,7 @@ export default function HODAllocationsPage() {
                       <div className="flex items-center gap-2.5">
                         <Avatar user={alloc.mentee} size="sm" />
                         <div>
-                          <p className="font-bold text-navy-900">{alloc.mentee?.name}</p>
+                          <p className="font-semibold text-slate-900">{alloc.mentee?.name}</p>
                           <p className="text-[11px] text-slate-400">{alloc.mentee?.year}</p>
                         </div>
                       </div>
@@ -206,13 +206,13 @@ export default function HODAllocationsPage() {
                       <div className="flex items-center gap-2.5">
                         <Avatar user={alloc.mentor} size="sm" />
                         <div>
-                          <p className="font-bold text-navy-900">{alloc.mentor?.name}</p>
+                          <p className="font-semibold text-slate-900">{alloc.mentor?.name}</p>
                           <p className="text-[11px] text-slate-400">{alloc.mentor?.title}</p>
                         </div>
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <p className="font-semibold text-slate-800">{alloc.coordinator?.name}</p>
+                      <p className="font-medium text-slate-800">{alloc.coordinator?.name}</p>
                       <p className="text-[11px] text-slate-400">{alloc.coordinator?.cohort}</p>
                     </td>
                     <td className="py-3.5 px-4">

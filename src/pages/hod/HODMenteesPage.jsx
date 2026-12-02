@@ -75,15 +75,15 @@ export default function HODMenteesPage() {
       />
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200">
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <label className="text-xs font-semibold text-slate-500">Coordinator:</label>
+          <label className="text-xs font-medium text-slate-500">Coordinator:</label>
           <select
             value={filterCoordId}
             onChange={(e) => setFilterCoordId(e.target.value)}
             className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white"
           >
-            <option value="all">All Coordinators</option>
+            <option value="all">All coordinators</option>
             {coordinators.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name} ({c.cohort})
@@ -99,7 +99,7 @@ export default function HODMenteesPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by student name or year..."
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-brand-500"
           />
         </div>
       </div>
@@ -112,12 +112,12 @@ export default function HODMenteesPage() {
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
+            <thead className="bg-slate-50 text-slate-500 font-medium border-b border-slate-200">
               <tr>
-                <th className="px-5 py-3">Student Name</th>
-                <th className="px-5 py-3">Academic Year & Dept</th>
-                <th className="px-5 py-3">Coordinator Group</th>
-                <th className="px-5 py-3">Allocated Mentor</th>
+                <th className="px-5 py-3">Student name</th>
+                <th className="px-5 py-3">Academic year & dept</th>
+                <th className="px-5 py-3">Coordinator group</th>
+                <th className="px-5 py-3">Allocated mentor</th>
                 <th className="px-5 py-3">Sessions</th>
                 <th className="px-5 py-3 text-right">Action</th>
               </tr>
@@ -134,7 +134,7 @@ export default function HODMenteesPage() {
                       <div className="flex items-center gap-3">
                         <Avatar user={mentee} size="sm" />
                         <div>
-                          <p className="font-bold text-navy-900">{mentee.name}</p>
+                          <p className="font-semibold text-slate-900">{mentee.name}</p>
                           <p className="text-[11px] text-slate-400">{mentee.email}</p>
                         </div>
                       </div>
@@ -144,10 +144,10 @@ export default function HODMenteesPage() {
                       <p className="text-[11px] text-slate-400">{mentee.department}</p>
                     </td>
                     <td className="px-5 py-3.5">
-                      <span className="font-semibold text-navy-900 block">
+                      <span className="font-medium text-slate-900 block">
                         {assignedCoord?.name || mentee.coordinatorName || 'Unassigned'}
                       </span>
-                      <span className="text-[11px] text-brand-600 block">
+                      <span className="text-[11px] text-slate-500 block">
                         {assignedCoord?.cohort || 'General'}
                       </span>
                     </td>

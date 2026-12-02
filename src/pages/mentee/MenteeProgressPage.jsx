@@ -87,48 +87,48 @@ export default function MenteeProgressPage() {
         </Badge>
       </PageHeader>
 
-      {/* KPI Overview Strip */}
+      {/* KPI Overview Strip (Quiet, Sentence Case, Tabular) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Completed Sessions
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Completed sessions
           </p>
-          <div className="flex items-center gap-2 mt-1">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-            <span className="text-xl font-bold text-navy-900">{completedSessions.length}</span>
+          <div className="flex items-center gap-2 mt-1.5">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{completedSessions.length}</span>
           </div>
           <p className="text-[11px] text-slate-500 mt-1">1-on-1 meetings conducted</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Official Reports
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Official reports
           </p>
-          <div className="flex items-center gap-2 mt-1">
-            <FileText className="w-5 h-5 text-brand-600" />
-            <span className="text-xl font-bold text-navy-900">{menteeReports.length}</span>
+          <div className="flex items-center gap-2 mt-1.5">
+            <FileText className="w-4 h-4 text-brand-600" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{menteeReports.length}</span>
           </div>
           <p className="text-[11px] text-slate-500 mt-1">Logged by your mentor</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Attendance Rate
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Attendance rate
           </p>
-          <div className="flex items-center gap-2 mt-1">
-            <Award className="w-5 h-5 text-amber-500" />
-            <span className="text-xl font-bold text-navy-900">{attendanceRate}%</span>
+          <div className="flex items-center gap-2 mt-1.5">
+            <Award className="w-4 h-4 text-slate-600" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{attendanceRate}%</span>
           </div>
           <p className="text-[11px] text-slate-500 mt-1">Session presence record</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Action Roadmap
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Action roadmap
           </p>
-          <div className="flex items-center gap-2 mt-1">
-            <ListTodo className="w-5 h-5 text-indigo-600" />
-            <span className="text-xl font-bold text-navy-900">{allActionItems.length}</span>
+          <div className="flex items-center gap-2 mt-1.5">
+            <ListTodo className="w-4 h-4 text-brand-600" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{allActionItems.length}</span>
           </div>
           <p className="text-[11px] text-slate-500 mt-1">Assigned focus items</p>
         </div>

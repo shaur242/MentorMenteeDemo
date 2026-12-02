@@ -1166,16 +1166,18 @@ export function AppProvider({ children }) {
       return { success: false, error: 'You already have a pending request for this mentor.' };
     }
 
-    // Find the mentee to get their coordinatorId
+    // Find the mentee and mentor so the request routes to the mentor's coordinator
     const mentee = mentees.find((m) => m.id === menteeId);
     if (!mentee) return { success: false, error: 'Mentee not found.' };
+    const mentor = mentors.find((m) => m.id === mentorId);
+    if (!mentor) return { success: false, error: 'Mentor not found.' };
 
     const now = new Date().toISOString();
     const newAlloc = {
       id: `alloc-${Date.now()}`,
       menteeId,
       mentorId,
-      coordinatorId: mentee.coordinatorId,
+      coordinatorId: mentor.coordinatorId || mentee.coordinatorId,
       method: 'self_selected',
       status: 'pending',
       requestMessage: requestMessage.trim(),
@@ -1203,13 +1205,19 @@ export function AppProvider({ children }) {
       })
     );
 
-    // Update mentee's mentorId and mentorName
+    // Update mentee's mentorId, mentorName, and align coordinator cohort if needed
     if (targetAlloc) {
       const mentor = mentors.find((m) => m.id === targetAlloc.mentorId);
+      const coord = coordinators.find((c) => c.id === (mentor?.coordinatorId || targetAlloc.coordinatorId));
       setMentees((prev) =>
         prev.map((m) => {
           if (m.id === targetAlloc.menteeId) {
-            return { ...m, mentorId: targetAlloc.mentorId, mentorName: mentor?.name || '' };
+            return {
+              ...m,
+              mentorId: targetAlloc.mentorId,
+              mentorName: mentor?.name || '',
+              ...(coord ? { coordinatorId: coord.id, coordinatorName: coord.name } : {}),
+            };
           }
           return m;
         })

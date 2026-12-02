@@ -405,71 +405,71 @@ export default function HODGoalsPage() {
         </div>
       </div>
 
-      {/* ── 1. Department Summary Cards ───────────────────────────────────────── */}
+      {/* ── 1. Department Summary Cards (Quiet, Sentence Case, Tabular) ── */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5">
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-1.5">
-            <span>Total Goals</span>
-            <Target className="w-4 h-4 text-blue-500" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+            <span>Total goals</span>
+            <Target className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-navy-900">{deptStats.total}</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{deptStats.total}</p>
           <p className="text-[11px] text-slate-500 mt-1">Entire department</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-1.5">
-            <span>Pending Review</span>
-            <Clock className="w-4 h-4 text-amber-500" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+            <span>Pending review</span>
+            <Clock className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-amber-600">{deptStats.pending}</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{deptStats.pending}</p>
           <p className="text-[11px] text-amber-700 font-medium mt-1">Across all mentors</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-1.5">
-            <span>Active Goals</span>
-            <TrendingUp className="w-4 h-4 text-blue-600" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+            <span>Active goals</span>
+            <TrendingUp className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-blue-600">{deptStats.active}</p>
-          <p className="text-[11px] text-blue-700 font-medium mt-1">Currently in progress</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{deptStats.active}</p>
+          <p className="text-[11px] text-brand-700 font-medium mt-1">Currently in progress</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-1.5">
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
             <span>Achieved</span>
-            <CheckCircle2 className="w-4 h-4 text-teal-500" />
+            <CheckCircle2 className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-teal-600">{deptStats.achieved}</p>
-          <p className="text-[11px] text-teal-700 font-medium mt-1">Finalized successes</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{deptStats.achieved}</p>
+          <p className="text-[11px] text-emerald-700 font-medium mt-1">Finalized successes</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-1.5">
-            <span>Not Achieved</span>
-            <XCircle className="w-4 h-4 text-rose-500" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+            <span>Not achieved</span>
+            <XCircle className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-rose-600">{deptStats.notAchieved}</p>
-          <p className="text-[11px] text-rose-700 font-medium mt-1">Missed/pivoted targets</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{deptStats.notAchieved}</p>
+          <p className="text-[11px] text-slate-500 mt-1">Missed/pivoted targets</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-teal-200 bg-teal-50/20 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-teal-800 font-semibold mb-1.5">
-            <span>Completion Rate</span>
-            <Percent className="w-4 h-4 text-teal-600" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+            <span>Completion rate</span>
+            <Percent className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-teal-700">{deptStats.completionRate}%</p>
-          <p className="text-[11px] text-teal-800 font-medium mt-1">
-            {deptStats.achieved} of {deptStats.finalized} finalized
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{deptStats.completionRate}%</p>
+          <p className="text-[11px] text-slate-500 mt-1">
+            <span className="tabular-nums font-medium">{deptStats.achieved}</span> of {deptStats.finalized} finalized
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-amber-300/80 bg-amber-50/20 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-amber-800 font-semibold mb-1.5">
-            <span>Needs Attention</span>
-            <AlertTriangle className="w-4 h-4 text-amber-600" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+            <span>Needs attention</span>
+            <AlertTriangle className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-amber-700">{deptStats.requiringAttention}</p>
-          <p className="text-[11px] text-amber-800 font-medium mt-1">Overdue / low progress</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{deptStats.requiringAttention}</p>
+          <p className="text-[11px] text-amber-700 font-medium mt-1">Overdue / delayed</p>
         </div>
       </div>
 

@@ -12,6 +12,7 @@ export { default as MenteeProgressPage } from './MenteeProgressPage';
 export { default as MenteeProfilePage } from './MenteeProfilePage';
 export { default as MenteeReviewsPage } from './MenteeReviewsPage';
 export { default as MenteeGoalsPage } from './MenteeGoalsPage';
+export { default as MenteeDashboard } from './MenteeDashboard';
 
 export function MenteeFindMentorsPage() {
   return (

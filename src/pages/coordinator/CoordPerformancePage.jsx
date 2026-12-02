@@ -55,48 +55,48 @@ export default function CoordPerformancePage() {
         </Badge>
       </PageHeader>
 
-      {/* KPI Highlights */}
+      {/* KPI Highlights (Quiet, Sentence Case, Tabular) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
-            <span>Completion Rate</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-2">
+            <span>Completion rate</span>
+            <CheckCircle2 className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-navy-900">{completionRate}%</p>
-          <p className="text-[11px] text-emerald-600 font-medium mt-1">
-            {stats.completedSessions} of {stats.totalSessions} sessions held
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{completionRate}%</p>
+          <p className="text-[11px] text-slate-500 mt-1">
+            <span className="tabular-nums font-medium">{stats.completedSessions}</span> of {stats.totalSessions} sessions held
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
-            <span>Average Group Rating</span>
-            <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-2">
+            <span>Average group rating</span>
+            <Star className="w-4 h-4 text-slate-500 fill-slate-300" />
           </div>
-          <p className="text-2xl font-black text-navy-900">{stats.avgRating} <span className="text-sm font-normal text-slate-400">/ 5.0</span></p>
-          <p className="text-[11px] text-amber-600 font-medium mt-1">
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{stats.avgRating} <span className="text-xs font-normal text-slate-400">/ 5.0</span></p>
+          <p className="text-[11px] text-slate-500 mt-1">
             Based on completed session reviews
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
-            <span>Mentee Participation</span>
-            <Users className="w-4 h-4 text-blue-500" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-2">
+            <span>Mentee participation</span>
+            <Users className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-navy-900">{menteeEngagementRate}%</p>
-          <p className="text-[11px] text-blue-600 font-medium mt-1">
-            {stats.activeConnections} active mentee connections
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{menteeEngagementRate}%</p>
+          <p className="text-[11px] text-slate-500 mt-1">
+            <span className="tabular-nums font-medium">{stats.activeConnections}</span> active mentee connections
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-2">
-            <span>Upcoming Workload</span>
-            <Calendar className="w-4 h-4 text-purple-500" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-2">
+            <span>Upcoming workload</span>
+            <Calendar className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-navy-900">{stats.upcomingSessions}</p>
-          <p className="text-[11px] text-purple-600 font-medium mt-1">
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{stats.upcomingSessions}</p>
+          <p className="text-[11px] text-slate-500 mt-1">
             Confirmed & pending sessions
           </p>
         </div>
@@ -110,13 +110,13 @@ export default function CoordPerformancePage() {
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
+            <thead className="bg-slate-50 text-slate-500 font-medium border-b border-slate-200">
               <tr>
-                <th className="px-5 py-3">Faculty Mentor</th>
+                <th className="px-5 py-3">Faculty mentor</th>
                 <th className="px-5 py-3">Specialty</th>
-                <th className="px-5 py-3">Rating Score</th>
-                <th className="px-5 py-3">Completed Sessions</th>
-                <th className="px-5 py-3 text-right">Quality Status</th>
+                <th className="px-5 py-3">Rating score</th>
+                <th className="px-5 py-3">Completed sessions</th>
+                <th className="px-5 py-3 text-right">Quality status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

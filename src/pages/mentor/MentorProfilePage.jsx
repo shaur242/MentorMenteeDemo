@@ -264,13 +264,13 @@ export default function MentorProfilePage() {
 
           <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
             <div className="text-right">
-              <span className="text-[10px] font-semibold uppercase text-slate-400 tracking-wider">
-                Profile Completeness
+              <span className="text-xs font-medium text-slate-500">
+                Profile completeness
               </span>
-              <p className="text-sm font-bold text-brand-600">98% Complete</p>
+              <p className="text-sm font-semibold text-brand-600 tabular-nums">98% complete</p>
             </div>
-            <div className="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center text-brand-600">
-              <Sparkles className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             </div>
           </div>
         </div>

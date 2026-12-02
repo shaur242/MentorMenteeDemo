@@ -362,60 +362,60 @@ export default function CoordinatorGoalsPage() {
         </div>
       </div>
 
-      {/* ── 1. Dashboard Statistics Cards ────────────────────────────────────── */}
+      {/* ── 1. Dashboard Statistics Cards (Quiet, Sentence Case, Tabular) ── */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-1.5">
-            <span>Total Goals</span>
-            <Target className="w-4 h-4 text-blue-500" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+            <span>Total goals</span>
+            <Target className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-navy-900">{groupStats.total}</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{groupStats.total}</p>
           <p className="text-[11px] text-slate-500 mt-1">Across all mentees</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-1.5">
-            <span>Pending Review</span>
-            <Clock className="w-4 h-4 text-amber-500" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+            <span>Pending review</span>
+            <Clock className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-amber-600">{groupStats.pending}</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{groupStats.pending}</p>
           <p className="text-[11px] text-amber-700 font-medium mt-1">Awaiting mentor action</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-1.5">
-            <span>Active Goals</span>
-            <TrendingUp className="w-4 h-4 text-emerald-500" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+            <span>Active goals</span>
+            <TrendingUp className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-emerald-600">{groupStats.active}</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{groupStats.active}</p>
           <p className="text-[11px] text-emerald-700 font-medium mt-1">Currently in progress</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-1.5">
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
             <span>Achieved</span>
-            <CheckCircle2 className="w-4 h-4 text-teal-500" />
+            <CheckCircle2 className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-teal-600">{groupStats.achieved}</p>
-          <p className="text-[11px] text-teal-700 font-medium mt-1">Finalized outcomes</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{groupStats.achieved}</p>
+          <p className="text-[11px] text-slate-500 mt-1">Finalized outcomes</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold mb-1.5">
-            <span>Not Achieved</span>
-            <XCircle className="w-4 h-4 text-rose-500" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+            <span>Not achieved</span>
+            <XCircle className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-rose-600">{groupStats.notAchieved}</p>
-          <p className="text-[11px] text-rose-700 font-medium mt-1">Target missed/pivoted</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{groupStats.notAchieved}</p>
+          <p className="text-[11px] text-slate-500 mt-1">Target missed/pivoted</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-amber-300/80 bg-amber-50/20 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-amber-800 font-semibold mb-1.5">
-            <span>Needs Attention</span>
-            <AlertTriangle className="w-4 h-4 text-amber-600" />
+        <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-1.5">
+            <span>Needs attention</span>
+            <AlertTriangle className="w-4 h-4 text-slate-500" />
           </div>
-          <p className="text-2xl font-black text-amber-700">{groupStats.requiringAttention}</p>
-          <p className="text-[11px] text-amber-800 font-medium mt-1">Overdue / low progress</p>
+          <p className="text-2xl font-semibold text-slate-900 tabular-nums">{groupStats.requiringAttention}</p>
+          <p className="text-[11px] text-amber-700 font-medium mt-1">Overdue / delayed</p>
         </div>
       </div>
 

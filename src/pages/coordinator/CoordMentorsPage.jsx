@@ -61,9 +61,9 @@ export default function CoordMentorsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="My Cohort Mentors"
+        title="Mentors"
         subtitle={`Faculty mentors assigned to ${currentUser?.cohort || 'your cohort'} (${myMentors.length} Mentors)`}
-        breadcrumbs={['Coordinator', 'My Mentors']}
+        breadcrumbs={['Coordinator', 'Mentors']}
       >
         <Badge variant="primary" size="lg" dot>
           {currentUser?.cohort || 'Cohort Group'}
@@ -149,7 +149,7 @@ export default function CoordMentorsPage() {
                   {mentor.areasOfExpertise?.map((exp, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 font-semibold text-[10px]"
+                      className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium text-xs"
                     >
                       {exp}
                     </span>
@@ -157,18 +157,18 @@ export default function CoordMentorsPage() {
                 </div>
 
                 {/* Workload and Statistics Grid */}
-                <div className="grid grid-cols-3 gap-2 text-center p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                <div className="grid grid-cols-3 gap-2 text-center p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 text-xs">
                   <div>
-                    <span className="block font-black text-navy-900">{activeMentees}</span>
-                    <span className="text-[10px] text-slate-500 font-medium">Active Mentees</span>
+                    <span className="block font-semibold text-slate-900 tabular-nums">{activeMentees}</span>
+                    <span className="text-[11px] text-slate-500 font-medium">Active mentees</span>
                   </div>
                   <div>
-                    <span className="block font-black text-navy-900">{completedSessions}</span>
-                    <span className="text-[10px] text-slate-500 font-medium">Completed</span>
+                    <span className="block font-semibold text-slate-900 tabular-nums">{completedSessions}</span>
+                    <span className="text-[11px] text-slate-500 font-medium">Completed</span>
                   </div>
                   <div>
-                    <span className="block font-black text-navy-900">{upcomingSessions}</span>
-                    <span className="text-[10px] text-slate-500 font-medium">Upcoming</span>
+                    <span className="block font-semibold text-slate-900 tabular-nums">{upcomingSessions}</span>
+                    <span className="text-[11px] text-slate-500 font-medium">Upcoming</span>
                   </div>
                 </div>
 

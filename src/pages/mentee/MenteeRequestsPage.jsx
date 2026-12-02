@@ -91,20 +91,20 @@ export default function MenteeRequestsPage() {
         </Badge>
       </PageHeader>
 
-      {/* Tabs */}
+      {/* Tabs (Quiet, Pill Group, Tabular) */}
       <div className="flex gap-1 p-1 bg-slate-100 rounded-xl w-fit">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               activeTab === tab.key
-                ? 'bg-white text-navy-900 shadow-sm'
+                ? 'bg-white text-slate-900 shadow-xs'
                 : 'text-slate-500 hover:text-slate-700'
             }`}
           >
             {tab.label}
-            <span className="ml-1.5 text-[10px] text-slate-400">({counts[tab.key]})</span>
+            <span className="ml-1.5 text-[11px] text-slate-400 tabular-nums">({counts[tab.key]})</span>
           </button>
         ))}
       </div>
@@ -118,25 +118,25 @@ export default function MenteeRequestsPage() {
             return (
               <div
                 key={alloc.id}
-                className="bg-white rounded-2xl border border-slate-200 p-5 hover:border-slate-300 transition-colors"
+                className="bg-white rounded-xl border border-slate-200/90 p-5 hover:border-slate-300 transition-colors"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   {/* Mentor Info */}
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <Avatar user={alloc.mentor} size="lg" className="ring-2 ring-slate-100 flex-shrink-0" />
                     <div className="min-w-0">
-                      <h4 className="text-sm font-bold text-navy-900 truncate">
+                      <h4 className="text-sm font-semibold text-slate-900 truncate">
                         {alloc.mentor?.name || 'Unknown Mentor'}
                       </h4>
-                      <p className="text-xs text-slate-500 truncate">
+                      <p className="text-xs text-slate-500 truncate mt-0.5">
                         {alloc.mentor?.title}
                       </p>
-                      <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
-                        <Tag className="w-3 h-3" />
-                        {alloc.method === 'self_selected' ? 'Self Selected' : 'Coordinator Assigned'}
+                      <div className="flex items-center gap-2 mt-1.5 text-[11px] text-slate-400">
+                        <Tag className="w-3 h-3 text-slate-400" />
+                        <span>{alloc.method === 'self_selected' ? 'Self selected' : 'Coordinator assigned'}</span>
                         <span>•</span>
-                        <Calendar className="w-3 h-3" />
-                        {new Date(alloc.createdAt).toLocaleDateString()}
+                        <Calendar className="w-3 h-3 text-slate-400" />
+                        <span className="tabular-nums">{new Date(alloc.createdAt).toLocaleDateString()}</span>
                       </div>
                     </div>
                   </div>

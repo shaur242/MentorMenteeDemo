@@ -114,21 +114,21 @@ export default function MentorMenteesPage() {
 
                 {/* Progress Indicators & Action Items */}
                 <div className="grid grid-cols-3 gap-2 text-center text-xs mb-3">
-                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                    <p className="text-slate-400 text-[10px] uppercase font-bold">Sessions</p>
-                    <p className="text-sm font-bold text-navy-900 mt-0.5">
+                  <div className="p-2 rounded-xl bg-slate-50/80 border border-slate-200/80">
+                    <p className="text-slate-500 text-[11px] font-medium">Sessions</p>
+                    <p className="text-sm font-semibold text-slate-900 mt-0.5 tabular-nums">
                       {item.completedSessions}
                     </p>
                   </div>
-                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                    <p className="text-slate-400 text-[10px] uppercase font-bold">Reports</p>
-                    <p className="text-sm font-bold text-navy-900 mt-0.5">
+                  <div className="p-2 rounded-xl bg-slate-50/80 border border-slate-200/80">
+                    <p className="text-slate-500 text-[11px] font-medium">Reports</p>
+                    <p className="text-sm font-semibold text-slate-900 mt-0.5 tabular-nums">
                       {item.reportsCount}
                     </p>
                   </div>
-                  <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                    <p className="text-slate-400 text-[10px] uppercase font-bold">Action Items</p>
-                    <p className="text-sm font-bold text-navy-900 mt-0.5">
+                  <div className="p-2 rounded-xl bg-slate-50/80 border border-slate-200/80">
+                    <p className="text-slate-500 text-[11px] font-medium">Action items</p>
+                    <p className="text-sm font-semibold text-slate-900 mt-0.5 tabular-nums">
                       {item.pendingActionItems.length}
                     </p>
                   </div>
@@ -136,13 +136,13 @@ export default function MentorMenteesPage() {
 
                 {/* Latest Action Items Preview */}
                 {item.pendingActionItems.length > 0 && (
-                  <div className="mb-3 p-2.5 rounded-xl bg-blue-50/50 border border-blue-100 text-xs">
-                    <p className="text-[10px] font-bold text-brand-900 uppercase flex items-center gap-1 mb-1">
-                      <ListTodo className="w-3 h-3 text-brand-600" /> Latest Assigned Actions
+                  <div className="mb-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                    <p className="text-[11px] font-medium text-slate-700 flex items-center gap-1 mb-1">
+                      <ListTodo className="w-3.5 h-3.5 text-brand-600" /> Latest assigned actions
                     </p>
                     <ul className="space-y-1">
                       {item.pendingActionItems.slice(0, 2).map((act, idx) => (
-                        <li key={idx} className="text-[11px] text-slate-700 flex items-start gap-1.5 truncate">
+                        <li key={idx} className="text-[11px] text-slate-600 flex items-start gap-1.5 truncate">
                           <span className="w-1.5 h-1.5 bg-brand-500 rounded-full mt-1 flex-shrink-0" />
                           <span className="truncate">{act}</span>
                         </li>

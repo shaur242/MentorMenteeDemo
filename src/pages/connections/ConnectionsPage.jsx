@@ -143,9 +143,9 @@ export default function ConnectionsPage() {
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Page Header */}
       <PageHeader
-        title="Connections & Requests"
+        title="Connection Requests"
         subtitle="Manage 1-on-1 mentor–mentee relationships, review incoming requests, and connect with academic peers."
-        breadcrumbs={[currentRole || 'User', 'Connections']}
+        breadcrumbs={[currentRole || 'User', 'Connection Requests']}
       >
         {isMentee && (
           <Button

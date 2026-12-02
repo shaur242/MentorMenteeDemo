@@ -89,9 +89,9 @@ export default function CoordRequestsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Mentor Requests"
+        title="Requests to Approve"
         subtitle="Review and approve mentor allocation requests from your mentees."
-        breadcrumbs={['Coordinator', 'Mentor Requests']}
+        breadcrumbs={['Coordinator', 'Requests to Approve']}
       >
         {pendingCount > 0 && (
           <Badge variant="warning" size="md">
@@ -113,21 +113,21 @@ export default function CoordRequestsPage() {
         </div>
       )}
 
-      {/* Tabs */}
+      {/* Tabs (Quiet, Pill Group, Tabular) */}
       <div className="flex gap-1 p-1 bg-slate-100 rounded-xl w-fit">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               activeTab === tab.key
-                ? 'bg-white text-navy-900 shadow-sm'
+                ? 'bg-white text-slate-900 shadow-xs'
                 : 'text-slate-500 hover:text-slate-700'
             }`}
           >
             {tab.label}
             {tab.count > 0 && (
-              <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
+              <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-semibold tabular-nums">
                 {tab.count}
               </span>
             )}
@@ -143,8 +143,8 @@ export default function CoordRequestsPage() {
             return (
               <div
                 key={alloc.id}
-                className={`bg-white rounded-2xl border p-5 transition-colors ${
-                  alloc.status === 'pending' ? 'border-amber-200 bg-amber-50/30' : 'border-slate-200'
+                className={`bg-white rounded-xl border p-5 transition-colors ${
+                  alloc.status === 'pending' ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200/90'
                 }`}
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

@@ -104,15 +104,15 @@ export default function MentorSessionReportsPage() {
       <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+            <thead className="bg-slate-50 text-slate-500 font-medium border-b border-slate-200">
               <tr>
-                <th className="py-3.5 px-4">Report ID</th>
-                <th className="py-3.5 px-4">Mentee</th>
-                <th className="py-3.5 px-4">Session Date</th>
-                <th className="py-3.5 px-4">Attendance</th>
-                <th className="py-3.5 px-4">Primary Objectives</th>
-                <th className="py-3.5 px-4">Submitted</th>
-                <th className="py-3.5 px-4 text-right">Action</th>
+                <th className="py-3 px-4">Report ID</th>
+                <th className="py-3 px-4">Mentee</th>
+                <th className="py-3 px-4">Session date</th>
+                <th className="py-3 px-4">Attendance</th>
+                <th className="py-3 px-4">Primary objectives</th>
+                <th className="py-3 px-4">Submitted</th>
+                <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">

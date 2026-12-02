@@ -146,13 +146,13 @@ export default function CoordAllocationsPage() {
       <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+            <thead className="bg-slate-50 text-slate-500 font-medium border-b border-slate-200">
               <tr>
-                <th className="py-3.5 px-4">Mentee</th>
-                <th className="py-3.5 px-4">Assigned Mentor</th>
-                <th className="py-3.5 px-4">Method</th>
-                <th className="py-3.5 px-4">Assigned Date</th>
-                <th className="py-3.5 px-4 text-right">Actions</th>
+                <th className="py-3 px-4">Mentee</th>
+                <th className="py-3 px-4">Assigned mentor</th>
+                <th className="py-3 px-4">Method</th>
+                <th className="py-3 px-4">Assigned date</th>
+                <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">

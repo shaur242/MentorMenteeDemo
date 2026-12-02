@@ -59,9 +59,9 @@ export default function CoordMenteesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="My Cohort Mentees"
+        title="Mentees"
         subtitle={`Students registered under ${currentUser?.cohort || 'your cohort group'} (${myMentees.length} Mentees)`}
-        breadcrumbs={['Coordinator', 'My Mentees']}
+        breadcrumbs={['Coordinator', 'Mentees']}
       >
         <Badge variant="primary" size="lg" dot>
           {currentUser?.cohort || 'Cohort Group'}
@@ -69,37 +69,37 @@ export default function CoordMenteesPage() {
       </PageHeader>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200">
-        <div className="flex items-center gap-2 w-full sm:w-auto">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+        <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl w-full sm:w-auto flex-wrap">
           <button
             onClick={() => setFilterAllocation('all')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
+            className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
               filterAllocation === 'all'
-                ? 'bg-navy-900 text-white'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            All Mentees ({myMentees.length})
+            All mentees <span className="tabular-nums text-slate-400">({myMentees.length})</span>
           </button>
           <button
             onClick={() => setFilterAllocation('assigned')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
+            className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
               filterAllocation === 'assigned'
-                ? 'bg-emerald-600 text-white'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Assigned Mentor ({myMentees.filter((m) => !!m.mentorId).length})
+            Assigned <span className="tabular-nums text-slate-400">({myMentees.filter((m) => !!m.mentorId).length})</span>
           </button>
           <button
             onClick={() => setFilterAllocation('unassigned')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
+            className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
               filterAllocation === 'unassigned'
-                ? 'bg-amber-600 text-white'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Seeking Mentor ({myMentees.filter((m) => !m.mentorId).length})
+            Unassigned <span className="tabular-nums text-slate-400">({myMentees.filter((m) => !m.mentorId).length})</span>
           </button>
         </div>
 
@@ -123,12 +123,12 @@ export default function CoordMenteesPage() {
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
+            <thead className="bg-slate-50 text-slate-500 font-medium border-b border-slate-200">
               <tr>
-                <th className="px-5 py-3">Student Name</th>
-                <th className="px-5 py-3">Academic Stage</th>
-                <th className="px-5 py-3">Allocated Faculty Mentor</th>
-                <th className="px-5 py-3">Mentoring Goals</th>
+                <th className="px-5 py-3">Student name</th>
+                <th className="px-5 py-3">Academic stage</th>
+                <th className="px-5 py-3">Allocated mentor</th>
+                <th className="px-5 py-3">Mentoring goals</th>
                 <th className="px-5 py-3">Sessions</th>
                 <th className="px-5 py-3 text-right">Profile</th>
               </tr>

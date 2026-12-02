@@ -232,48 +232,48 @@ export default function MenteeReviewsPage() {
         </div>
       )}
 
-      {/* KPI Stats Ribbon */}
+      {/* KPI Stats Ribbon (Quiet, Sentence Case, Tabular) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 flex-shrink-0">
-            <Award className="w-6 h-6" />
+        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex items-center gap-4">
+          <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 flex-shrink-0">
+            <Award className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-slate-400 text-[11px] font-bold uppercase tracking-wider block">
-              Reviews Submitted
+            <span className="text-slate-500 text-xs font-medium block">
+              Reviews submitted
             </span>
-            <span className="text-2xl font-black text-navy-900">{metrics.totalSubmitted}</span>
+            <span className="text-2xl font-bold text-slate-900 tabular-nums">{metrics.totalSubmitted}</span>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600 flex-shrink-0">
-            <Clock className="w-6 h-6" />
+        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex items-center gap-4">
+          <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 flex-shrink-0">
+            <Clock className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-slate-400 text-[11px] font-bold uppercase tracking-wider block">
-              Sessions Awaiting Review
+            <span className="text-slate-500 text-xs font-medium block">
+              Sessions awaiting review
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-black text-navy-900">{metrics.pendingCount}</span>
+              <span className="text-2xl font-bold text-slate-900 tabular-nums">{metrics.pendingCount}</span>
               {metrics.pendingCount > 0 && (
                 <Badge variant="amber" size="xs">
-                  Action Required
+                  Action required
                 </Badge>
               )}
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 flex-shrink-0">
-            <Star className="w-6 h-6 fill-purple-400 text-purple-400" />
+        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex items-center gap-4">
+          <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 flex-shrink-0">
+            <Star className="w-5 h-5 fill-slate-300 text-slate-500" />
           </div>
           <div>
-            <span className="text-slate-400 text-[11px] font-bold uppercase tracking-wider block">
-              Average Score Given
+            <span className="text-slate-500 text-xs font-medium block">
+              Average score given
             </span>
-            <span className="text-2xl font-black text-navy-900">
+            <span className="text-2xl font-bold text-slate-900 tabular-nums">
               {metrics.avgRatingGiven > 0 ? `${metrics.avgRatingGiven} / 5.0` : 'N/A'}
             </span>
           </div>

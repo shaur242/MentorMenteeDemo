@@ -6,6 +6,7 @@ export { default as MentorProfilePage } from './MentorProfilePage';
 export { default as MentorMenteesPage } from './MentorMenteesPage';
 export { default as MentorSessionReportsPage } from './MentorSessionReportsPage';
 export { default as MentorGoalsPage } from './MentorGoalsPage';
+export { default as MentorDashboard } from './MentorDashboard';
 import ConnectionsPage from '../connections/ConnectionsPage';
 import SessionsPage from '../sessions/SessionsPage';
 import ReviewsPage from '../reviews/ReviewsPage';

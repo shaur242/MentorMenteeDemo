@@ -108,53 +108,53 @@ export default function HODReportsPage() {
 
       {/* KPI Overview Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Total Reports Filed
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Total reports filed
           </p>
           <div className="flex items-center gap-2 mt-1">
-            <FileText className="w-5 h-5 text-brand-600" />
-            <span className="text-xl font-bold text-navy-900">{metrics.totalReports}</span>
+            <FileText className="w-4 h-4 text-slate-400" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{metrics.totalReports}</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">Verified academic records</p>
+          <p className="text-xs text-slate-500 mt-1">Verified academic records</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Department Attendance
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Department attendance
           </p>
           <div className="flex items-center gap-2 mt-1">
-            <Award className="w-5 h-5 text-emerald-600" />
-            <span className="text-xl font-bold text-navy-900">{metrics.attendancePct}%</span>
+            <Award className="w-4 h-4 text-slate-400" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{metrics.attendancePct}%</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">Overall session presence</p>
+          <p className="text-xs text-slate-500 mt-1">Overall session presence</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Attendance Alerts
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Attendance alerts
           </p>
           <div className="flex items-center gap-2 mt-1">
-            <AlertTriangle className="w-5 h-5 text-amber-500" />
-            <span className="text-xl font-bold text-navy-900">{metrics.irregularCount}</span>
+            <AlertTriangle className="w-4 h-4 text-slate-400" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{metrics.irregularCount}</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">Absent or partial meetings</p>
+          <p className="text-xs text-slate-500 mt-1">Absent or partial meetings</p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Faculty Mentors Active
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+          <p className="text-xs font-medium text-slate-500">
+            Faculty mentors active
           </p>
           <div className="flex items-center gap-2 mt-1">
-            <UserCheck className="w-5 h-5 text-indigo-600" />
-            <span className="text-xl font-bold text-navy-900">{metrics.totalMentors}</span>
+            <UserCheck className="w-4 h-4 text-slate-400" />
+            <span className="text-xl font-semibold text-slate-900 tabular-nums">{metrics.totalMentors}</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">Across {metrics.totalCoordinators} cohorts</p>
+          <p className="text-xs text-slate-500 mt-1">Across {metrics.totalCoordinators} cohorts</p>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xs">
+      <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xs">
         <div className="relative w-full md:w-72">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
@@ -162,7 +162,7 @@ export default function HODReportsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search mentee, mentor, coordinator, or ID..."
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-500"
           />
         </div>
 
@@ -171,9 +171,9 @@ export default function HODReportsPage() {
           <select
             value={selectedCoordId}
             onChange={(e) => setSelectedCoordId(e.target.value)}
-            className="text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand-500"
           >
-            <option value="all">All Cohorts / Coordinators</option>
+            <option value="all">All cohorts / coordinators</option>
             {coordinators.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
@@ -185,9 +185,9 @@ export default function HODReportsPage() {
           <select
             value={selectedMentorId}
             onChange={(e) => setSelectedMentorId(e.target.value)}
-            className="text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand-500"
           >
-            <option value="all">All Faculty Mentors</option>
+            <option value="all">All faculty mentors</option>
             {mentors.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.name}
@@ -199,25 +199,25 @@ export default function HODReportsPage() {
           <select
             value={selectedAttendance}
             onChange={(e) => setSelectedAttendance(e.target.value)}
-            className="text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand-500"
           >
-            <option value="all">All Attendance</option>
-            <option value="present">Present Only</option>
-            <option value="absent">Absent Only</option>
+            <option value="all">All attendance</option>
+            <option value="present">Present only</option>
+            <option value="absent">Absent only</option>
           </select>
         </div>
       </div>
 
       {/* Reports Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+            <thead className="bg-slate-50 text-slate-500 font-medium border-b border-slate-200">
               <tr>
                 <th className="py-3.5 px-4">Report ID</th>
                 <th className="py-3.5 px-4">Mentee</th>
-                <th className="py-3.5 px-4">Conducting Faculty</th>
-                <th className="py-3.5 px-4">Cohort Coordinator</th>
+                <th className="py-3.5 px-4">Conducting faculty</th>
+                <th className="py-3.5 px-4">Cohort coordinator</th>
                 <th className="py-3.5 px-4">Date</th>
                 <th className="py-3.5 px-4">Attendance</th>
                 <th className="py-3.5 px-4 text-right">Action</th>
